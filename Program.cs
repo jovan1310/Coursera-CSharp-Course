@@ -30,11 +30,8 @@ namespace SimpleProductManagement_CourseraProject1
         static void Main(string[] args)
         {
             List<Product> products = new List<Product>();
-            ProgramMethods.AddProducts(products);
-            ProgramMethods.ShowAllProductsInStock(products);
-
-            ProgramMethods.UpdateQuantity(products);
-            ProgramMethods.ShowAllProductsInStock(products);
+            ProgramMethods.ApplicationInterface(products);
+            
         }
         public class Product
         {
@@ -62,6 +59,7 @@ namespace SimpleProductManagement_CourseraProject1
             public static void DeleteProduct(List<Product> listOfproducts)
             {
                 string? nameOfProduct = string.Empty;
+                bool productExists = false;
                 while (nameOfProduct == string.Empty)
                 {
                     Console.WriteLine("Insert product name which you want to delete: ");
@@ -71,9 +69,15 @@ namespace SimpleProductManagement_CourseraProject1
                         string productName = listOfproducts[i].Name.ToString();
                         if (nameOfProduct == productName)
                         {
+                            productExists = true;
                             listOfproducts.Remove(listOfproducts[i]);
                             Console.WriteLine($"Product - {nameOfProduct} has been deleted.");
                         }
+                    }
+                    if (productExists == false)
+                    {
+                        nameOfProduct = string.Empty;
+                        Console.WriteLine("This product not exists, please try again");
                     }
                 }
             }
@@ -159,6 +163,55 @@ namespace SimpleProductManagement_CourseraProject1
                 }
                 
             }
+        
+            public static void ApplicationInterface(List<Product> listOfProducts)
+            {
+                int exitApplication = 6;
+                double userInput = int.MinValue;
+
+                while (userInput != exitApplication)
+                {
+
+                    MainMenu();
+
+                    double.TryParse(Console.ReadLine(), out userInput);
+                    userInput = (int)userInput;
+
+                    switch (userInput)
+                    {
+                        case 1:
+                            ShowAllProductsInStock(listOfProducts);
+                            break;
+                        case 2:
+                            AddProducts(listOfProducts);
+                            break;
+                        case 3:
+                            UpdateQuantity(listOfProducts);
+                            break;
+                        case 4:
+                            DeleteProduct(listOfProducts);
+                            break;
+                        case 6:
+                            break;
+                        default:
+                            userInput = 5;
+                            break;
+                    }
+
+                }
+            }
+            
+            public static void MainMenu()
+            {
+                Console.WriteLine("Choose option by inserting number: ");
+                Console.WriteLine("Show all products: 1");
+                Console.WriteLine("Add product: 2");
+                Console.WriteLine("To update quantity for certain product: 3");
+                Console.WriteLine("To delete certain product: 4");
+                Console.WriteLine("To show main menu: 5");
+                Console.WriteLine("To exit from this application: 6");
+            }
+        
         }
     }
 }
