@@ -23,35 +23,18 @@ namespace SimpleProductManagement_CourseraProject1
             * Add products 
             * Update products quantity
             * Remove products
-            * List all products with their names, price and current status
+            * List all products with their names, price and quantity
      */
     public static class Program
     {
         static void Main(string[] args)
         {
-            string product1 = "Chocolate";
-            double price1 = 58.44;
-            int quantity = 5;
+            List<Product> products = new List<Product>();
+            ProgramMethods.AddProducts(products);
+            ProgramMethods.ShowAllProductsInStock(products);
 
-            string product2 = "Chocolate2";
-            double price2 = 58.85;
-            int quantity2 = 2;
-
-            Product product = new Product(product1, price1, quantity);
-            Product product22 = new Product(product2, price2, quantity2);
-
-            List<Product> productsList = new List<Product>();
-
-            productsList.Add(product);
-            productsList.Add(product22);
-            
-
-            string imeProizvoda = "Chocolate";
-            
-            
-
-            ProgramMethods.DeleteProduct(productsList);
-
+            ProgramMethods.UpdateQuantity(products);
+            ProgramMethods.ShowAllProductsInStock(products);
         }
         public class Product
         {
@@ -72,7 +55,7 @@ namespace SimpleProductManagement_CourseraProject1
             {
                 foreach (var item in listOfProducts)
                 {
-                    Console.WriteLine(item.Name + " " + item.Price + " " + item.Quantity);
+                    Console.WriteLine("Name of product: " + item.Name + " ; " + "Price of product: " + item.Price + " ; " + "Quantity of product: "+ item.Quantity);
                 }
             }
 
@@ -89,15 +72,92 @@ namespace SimpleProductManagement_CourseraProject1
                         if (nameOfProduct == productName)
                         {
                             listOfproducts.Remove(listOfproducts[i]);
-                        }
-                        else
-                        {
-                            Console.WriteLine($"Product: {nameOfProduct} not exists.");
-                            nameOfProduct = string.Empty;
+                            Console.WriteLine($"Product - {nameOfProduct} has been deleted.");
                         }
                     }
                 }
+            }
+            public static void AddProducts(List<Product> listOfProducts) 
+            {
+                string? nameOfProduct = string.Empty;
+                double priceOfProduct = double.MinValue;
+                int quantityOfProduct = int.MinValue;
 
+                while (nameOfProduct == string.Empty)
+                {
+                    Console.WriteLine("Insert name of the product: ");
+                    nameOfProduct = Console.ReadLine();
+                    if (nameOfProduct == null)
+                    {
+                        Console.WriteLine("You haven't inserted anything, please try again \n");
+                    }
+                }
+
+                while (priceOfProduct == double.MinValue)
+                {
+                    Console.WriteLine("Insert price of the product: ");
+                    var userInput = Console.ReadLine();
+                    if (double.TryParse(userInput, out double price))
+                    {
+                        priceOfProduct = price;
+                    }
+                    else
+                    {
+                        priceOfProduct = double.MinValue;
+                        Console.WriteLine("Please insert a number as price of the product.");
+                    }
+                }
+                while (quantityOfProduct == int.MinValue)
+                {
+                    Console.WriteLine("Insert quantity of product: ");
+                    var userInput = Console.ReadLine();
+
+                    if(double.TryParse(userInput, out double quantity))
+                    {
+                        quantityOfProduct = (int)quantity;
+                    }
+                    else
+                    {
+                        priceOfProduct = double.MinValue;
+                        Console.WriteLine("Please insert a number as quantity of the product.");
+                    }     
+                }
+            
+            Product newProduct = new Product(nameOfProduct, (double)priceOfProduct, (int)quantityOfProduct);
+            listOfProducts.Add(newProduct);
+            }
+        
+            public static void UpdateQuantity(List<Product> listOfProducts)
+            {
+
+                string? nameOfProduct = string.Empty;
+                double quantityOfProduct = double.MinValue;
+                int quantity;
+                bool productExists = false;
+
+                while (nameOfProduct == string.Empty && quantityOfProduct == double.MinValue || productExists == false)
+                {
+                    Console.WriteLine("Insert name of the product: ");
+                    nameOfProduct = Console.ReadLine();
+
+                    Console.WriteLine("Insert the quantity of product: ");
+                    double.TryParse(Console.ReadLine(), out quantityOfProduct);
+                    quantity = (int)quantityOfProduct;
+
+                    for (int i = 0; i < listOfProducts.Count; i++)
+                    {
+                        if (listOfProducts[i].Name == nameOfProduct)
+                        {
+                            productExists = true;
+                            listOfProducts[i].Quantity = quantity;
+                        }
+                    }
+                    if (productExists == false)
+                    {
+                        Console.WriteLine("This product not exist, please try again.");
+                    }
+                }
+                
             }
         }
     }
