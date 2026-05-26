@@ -36,34 +36,69 @@ namespace SimpleProductManagement_CourseraProject1
             string product2 = "Chocolate2";
             double price2 = 58.85;
             int quantity2 = 2;
+
             Product product = new Product(product1, price1, quantity);
             Product product22 = new Product(product2, price2, quantity2);
+
             List<Product> productsList = new List<Product>();
+
             productsList.Add(product);
             productsList.Add(product22);
+            
 
-            foreach (var item in productsList)
-            {
-                var f = item.ToString();
-                Console.WriteLine(f);
-            }
+            string imeProizvoda = "Chocolate";
             
             
+
+            ProgramMethods.DeleteProduct(productsList);
+
         }
-    }
-    public class Product
-    {
-        public string Name   { get; set; }
-        public double Price { get; set; }
-        public int Quantity { get; set; }
-
-        public Product(string nameOfProduct, double priceOfProduct, int quantityOfProduct)
+        public class Product
         {
-            Name = nameOfProduct;
-            Price = priceOfProduct;
-            Quantity = quantityOfProduct;
-        }
+            public string Name { get; set; }
+            public double Price { get; set; }
+            public int Quantity { get; set; }
 
-        
+            public Product(string nameOfProduct, double priceOfProduct, int quantityOfProduct)
+            {
+                Name = nameOfProduct;
+                Price = priceOfProduct;
+                Quantity = quantityOfProduct;
+            }
+        }
+        public static class ProgramMethods
+        {
+            public static void ShowAllProductsInStock(List<Product> listOfProducts)
+            {
+                foreach (var item in listOfProducts)
+                {
+                    Console.WriteLine(item.Name + " " + item.Price + " " + item.Quantity);
+                }
+            }
+
+            public static void DeleteProduct(List<Product> listOfproducts)
+            {
+                string? nameOfProduct = string.Empty;
+                while (nameOfProduct == string.Empty)
+                {
+                    Console.WriteLine("Insert product name which you want to delete: ");
+                    nameOfProduct = Console.ReadLine();
+                    for (int i = 0; i < listOfproducts.Count; i++)
+                    {
+                        string productName = listOfproducts[i].Name.ToString();
+                        if (nameOfProduct == productName)
+                        {
+                            listOfproducts.Remove(listOfproducts[i]);
+                        }
+                        else
+                        {
+                            Console.WriteLine($"Product: {nameOfProduct} not exists.");
+                            nameOfProduct = string.Empty;
+                        }
+                    }
+                }
+
+            }
+        }
     }
 }
